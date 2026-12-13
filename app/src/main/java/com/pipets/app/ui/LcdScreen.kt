@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -25,7 +27,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pipets.app.model.MenuAction
 import com.pipets.app.model.PetState
 import com.pipets.app.model.ScreenMode
@@ -216,6 +222,121 @@ fun LcdScreen(
                 offColor = offPixelColor,
                 onSelect = onSelectMenuIcon,
             )
+
+            // Native LCD pixel divider line (fuses the sub-ticker directly into the LCD glass)
+            Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.dp)
+                    .padding(horizontal = 2.dp),
+            ) {
+                val dot = 3.dp.toPx()
+                val step = 5.dp.toPx()
+                var x = 0f
+                while (x < size.width) {
+                    drawRect(
+                        color = inkColor.copy(alpha = 0.35f),
+                        topLeft = Offset(x, 0f),
+                        size = Size(dot, size.height),
+                    )
+                    x += step
+                }
+            }
+
+            // Native monochrome LCD status footer (same olive liquid-crystal ink, zero external UI box)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "G${state.generation} ${state.species.displayName}",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Black,
+                        fontFamily = FontFamily.Monospace,
+                        color = inkColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        LcdMicroMeter(
+                            label = "饱",
+                            percent = state.hunger,
+                            inkColor = inkColor,
+                            offColor = offPixelColor,
+                        )
+                        LcdMicroMeter(
+                            label = "乐",
+                            percent = state.happiness,
+                            inkColor = inkColor,
+                            offColor = offPixelColor,
+                        )
+                        LcdMicroMeter(
+                            label = "精",
+                            percent = state.energy,
+                            inkColor = inkColor,
+                            offColor = offPixelColor,
+                        )
+                    }
+                }
+
+                Text(
+                    text = state.statusBanner,
+                    fontSize = 10.5.sp,
+                    lineHeight = 13.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = FontFamily.Monospace,
+                    color = inkColor.copy(alpha = 0.88f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LcdMicroMeter(
+    label: String,
+    percent: Int,
+    inkColor: Color,
+    offColor: Color,
+) {
+    val filledSegments = ((percent.coerceIn(0, 100) + 12) / 25).coerceIn(0, 4)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(
+            text = label,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Monospace,
+            color = inkColor.copy(alpha = 0.8f),
+        )
+        Canvas(modifier = Modifier.size(width = 19.dp, height = 7.dp)) {
+            val segCount = 4
+            val gap = 1.5.dp.toPx()
+            val segW = (size.width - gap * (segCount - 1)) / segCount
+            for (i in 0 until segCount) {
+                val x = i * (segW + gap)
+                val lit = i < filledSegments
+                drawRect(
+                    color = if (lit) inkColor else offColor,
+                    topLeft = Offset(x, 0f),
+                    size = Size(segW, size.height),
+                )
+            }
         }
     }
 }

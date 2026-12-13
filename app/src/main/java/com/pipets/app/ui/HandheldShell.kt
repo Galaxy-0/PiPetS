@@ -327,48 +327,29 @@ fun HandheldDevice(
                         onTapCanvas = onTapScreen,
                     )
 
-                    // Built-in lower glass lens silkscreen & recessed status readout (Zero external web card!)
-                    Column(
+                    // Minimalist hardware silkscreen mark on lower acrylic bezel (like classic DMG-01)
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(
-                                RoundedCornerShape(
-                                    topStart = 6.dp,
-                                    topEnd = 6.dp,
-                                    bottomStart = 8.dp,
-                                    bottomEnd = 28.dp,
-                                ),
-                            )
-                            .background(Color(0x36000000))
-                            .padding(start = 10.dp, end = 16.dp, top = 7.dp, bottom = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                            .padding(start = 4.dp, end = 22.dp, top = 1.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = "G${state.generation} · ${state.species.displayName}",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace,
-                                color = Color(0xFFC5DC8A),
-                            )
-                            Text(
-                                text = "饱${state.hunger}% · 乐${state.happiness}% · 精${state.energy}%",
-                                fontSize = 10.sp,
-                                fontFamily = FontFamily.Monospace,
-                                color = Color(0xFFBAC3C9),
-                            )
-                        }
                         Text(
-                            text = state.statusBanner,
-                            fontSize = 11.5.sp,
-                            lineHeight = 15.sp,
-                            color = Color(0xFFE7ECEA),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                            text = "PiPetS  POCKET",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontFamily = FontFamily.Monospace,
+                            letterSpacing = 1.6.sp,
+                            color = Color(0xFFD6DCE2).copy(alpha = 0.52f),
+                        )
+                        Text(
+                            text = "48×32 LCD",
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Monospace,
+                            letterSpacing = 0.8.sp,
+                            color = Color(0xFFD6DCE2).copy(alpha = 0.38f),
                         )
                     }
                 }
