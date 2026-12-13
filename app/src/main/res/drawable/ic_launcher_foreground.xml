@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Pixel Egg Icon -->
+    <path
+        android:fillColor="#0F380F"
+        android:pathData="M10,5h4v1h-4z M8,6h2v1h-2z M14,6h2v1h-2z M7,7h1v2h-1z M16,7h1v2h-1z M6,9h1v7h-1z M17,9h1v7h-1z M7,16h1v2h-1z M16,16h1v2h-1z M8,18h8v1h-8z M9,10h2v2h-2z M13,11h2v2h-2z M10,14h2v2h-2z" />
+</vector>
