@@ -85,7 +85,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                                     gamesWon = next.gamesWon + game.wins,
                                     activeEffect = if (game.wins >= 2) ActiveEffect.HAPPY_HEART else ActiveEffect.NONE,
                                     effectTick = 0,
-                                    statusBanner = "小游戏结束！猜对 ${game.wins}/${game.totalRounds} 次，心情 +$bonusHappy",
+                                    statusBanner = "GAME OVER! WON ${game.wins}/${game.totalRounds} (+$bonusHappy MOOD)",
                                 )
                                 persistSoon(next)
                             } else {
@@ -191,7 +191,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                 _state.update {
                     it.copy(
                         selectedMenuIndex = nextIdx,
-                        statusBanner = "选中【${action.label}】— 按 B 键确认",
+                        statusBanner = "SELECT: ${action.label} - PRESS B",
                     )
                 }
             }
@@ -289,7 +289,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
             petBuddy()
         } else {
             sound.beepCancel()
-            _state.update { it.copy(statusBanner = "嘘～【${it.species.displayName}】正在关灯睡觉呢") }
+            _state.update { it.copy(statusBanner = "SHH... ${it.species.displayName} IS SLEEPING.") }
         }
     }
 
@@ -299,7 +299,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
             val nextTheme = current.shellTheme.next()
             current.copy(
                 shellTheme = nextTheme,
-                statusBanner = "掌机外壳切换为【${nextTheme.displayName}】",
+                statusBanner = "SHELL COLOR: ${nextTheme.displayName}",
             ).also { persistSoon(it) }
         }
     }
@@ -311,7 +311,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { current ->
             current.copy(
                 soundEnabled = nextEnabled,
-                statusBanner = if (nextEnabled) "8-bit 蜂鸣音效已开启" else "已切换为静音模式",
+                statusBanner = if (nextEnabled) "8-BIT AUDIO: ON" else "8-BIT AUDIO: MUTED",
             ).also { persistSoon(it) }
         }
     }
@@ -337,7 +337,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         screenMode = ScreenMode.STATS,
                         statsPage = 0,
-                        statusBanner = "查看状态（按 A/B 翻页，按 C 返回）",
+                        statusBanner = "STATUS: PRESS A/B PAGE, C BACK",
                     )
                 }
                 return
@@ -360,7 +360,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         screenMode = ScreenMode.CARE_MENU,
                         subMenuSelection = 0,
-                        statusBanner = "选择互动：抚摸 / 孵化新蛋 / 换壳",
+                        statusBanner = "CARE: PET / NEW EGG / SHELL",
                     )
                 }
                 return
@@ -382,7 +382,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(
                     activeEffect = ActiveEffect.NO_ACTION,
                     effectTick = 0,
-                    statusBanner = "宠物正在关灯睡觉，先点【开关灯】开灯吧！",
+                    statusBanner = "SLEEPING! TURN LIGHT ON FIRST.",
                 )
             }
             return
@@ -395,7 +395,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         screenMode = ScreenMode.FEED_MENU,
                         subMenuSelection = 0,
-                        statusBanner = "选择食物：饭团(饱食) / 布丁(心情)",
+                        statusBanner = "FEED: MEAL (+HGR) OR SNACK (+MOOD)",
                     )
                 }
             }
@@ -408,9 +408,9 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                         isLightsOff = nextOff,
                         isSleeping = nextOff,
                         statusBanner = if (nextOff) {
-                            "已关灯，【${state.species.displayName}】盖好像素被子恢复精力"
+                            "LIGHTS OFF. ${state.species.displayName} ZZZ..."
                         } else {
-                            "开灯啦！【${state.species.displayName}】精神满满"
+                            "LIGHTS ON! ${state.species.displayName} IS AWAKE."
                         },
                     ).also { persistSoon(it) }
                 }
@@ -424,9 +424,9 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                             activeEffect = ActiveEffect.NO_ACTION,
                             effectTick = 0,
                             statusBanner = if (it.isSick) {
-                                "生病了没力气玩，快用【治病】打一针！"
+                                "TOO SICK TO PLAY! USE MEDICINE."
                             } else {
-                                "太困啦，先【关灯】睡一觉恢复精力吧！"
+                                "TOO TIRED! TURN LIGHTS OFF TO NAP."
                             },
                         )
                     }
@@ -436,7 +436,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                         it.copy(
                             screenMode = ScreenMode.MINI_GAME,
                             miniGame = MiniGameState(),
-                            statusBanner = "猜左右小游戏！按 A 猜左，按 B 猜右",
+                            statusBanner = "LEFT OR RIGHT? PRESS A OR B!",
                         )
                     }
                 }
@@ -451,7 +451,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                             happiness = (it.happiness + 12).coerceAtMost(100),
                             activeEffect = ActiveEffect.HEALING,
                             effectTick = 0,
-                            statusBanner = "像素针剂见效！【${it.species.displayName}】恢复健康了！",
+                            statusBanner = "CURED! ${it.species.displayName} FEELS GREAT!",
                         ).also { updated -> persistSoon(updated) }
                     }
                 } else {
@@ -460,7 +460,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                         it.copy(
                             activeEffect = ActiveEffect.NO_ACTION,
                             effectTick = 0,
-                            statusBanner = "【${it.species.displayName}】现在很健康，不需要打针！",
+                            statusBanner = "${it.species.displayName} IS ALREADY HEALTHY.",
                         )
                     }
                 }
@@ -476,7 +476,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                             growthPoints = it.growthPoints + 5,
                             activeEffect = ActiveEffect.CLEANING_WAVE,
                             effectTick = 0,
-                            statusBanner = "哗啦——！像素冲水把便便清理得干干净净！",
+                            statusBanner = "WHOOSH! ALL POOP FLUSHED CLEAN!",
                         ).also { updated -> persistSoon(updated) }
                     }
                 } else {
@@ -485,7 +485,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                         it.copy(
                             activeEffect = ActiveEffect.NO_ACTION,
                             effectTick = 0,
-                            statusBanner = "屏幕干干净净，没有便便需要清理",
+                            statusBanner = "SPOTLESS! NOTHING TO FLUSH.",
                         )
                     }
                 }
@@ -509,14 +509,14 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     discoveredIds = current.discoveredIds + baby.id,
                     activeEffect = ActiveEffect.HATCHING,
                     effectTick = 0,
-                    statusBanner = "咔嚓！孵化出了奇奇怪怪的【${baby.displayName}】！",
+                    statusBanner = "CRACK! HATCHED INTO ${baby.displayName}!",
                 ).also { persistSoon(it) }
             } else {
                 current.copy(
                     eggHatchProgress = nextProgress,
                     activeEffect = ActiveEffect.HAPPY_HEART,
                     effectTick = 0,
-                    statusBanner = "【${current.eggPattern.displayName}】正在剧烈摇晃！（孵化进度 $nextProgress%）",
+                    statusBanner = "${current.eggPattern.displayName} WOBBLING ($nextProgress%)",
                 )
             }
         }
@@ -536,7 +536,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                 petTaps = current.petTaps + 1,
                 activeEffect = ActiveEffect.HAPPY_HEART,
                 effectTick = 0,
-                statusBanner = "摸了摸【${current.species.displayName}】，它开心地冒出了像素爱心！",
+                statusBanner = "PETTED ${current.species.displayName}! HEARTS +1",
             ).also { persistSoon(it) }
         }
     }
@@ -550,7 +550,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     screenMode = ScreenMode.HOME,
                     activeEffect = ActiveEffect.NO_ACTION,
                     effectTick = 0,
-                    statusBanner = "【${it.species.displayName}】已经吃撑啦！",
+                    statusBanner = "${it.species.displayName} IS FULL!",
                 )
             }
             return
@@ -566,7 +566,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     snacksFed = state.snacksFed + 1,
                     activeEffect = ActiveEffect.EATING_SNACK,
                     effectTick = 0,
-                    statusBanner = "啊呜！吃掉像素布丁，心情大增！",
+                    statusBanner = "YUM! PIXEL PUDDING (+MOOD)",
                 )
             } else {
                 state.copy(
@@ -577,7 +577,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     mealsFed = state.mealsFed + 1,
                     activeEffect = ActiveEffect.EATING_MEAL,
                     effectTick = 0,
-                    statusBanner = "吧唧吧唧！吃掉大像素饭团，饱食度满满！",
+                    statusBanner = "NOM NOM! PIXEL ONIGIRI (+HGR)",
                 )
             }.also { persistSoon(it) }
         }
@@ -626,7 +626,7 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
                     outcome = if (won) MiniGameOutcome.WIN else MiniGameOutcome.LOSE,
                     revealTicksLeft = 3,
                 ),
-                statusBanner = if (won) "猜对啦！心有灵犀！" else "哈哈猜反啦，再来一回合！",
+                statusBanner = if (won) "NICE GUESS! +1 WIN!" else "OOPS! WRONG WAY!",
             )
         }
     }
@@ -635,15 +635,15 @@ class PetViewModel(application: Application) : AndroidViewModel(application) {
         val list = PetSpecies.collectibleSpecies
         val item = list[cursor.coerceIn(0, list.lastIndex)]
         return if (item.id in discovered) {
-            "【${item.displayName}】(${item.trait})：${item.dexBio}"
+            "${item.displayName} [${item.trait}]: ${item.dexBio}"
         } else {
-            "【???】尚未发现的${item.stage.label}奇趣宠物，试试不同的养育路线吧！"
+            "??? UNDISCOVERED ${item.stage.label}. TRY NEW CARE!"
         }
     }
 
     private fun defaultHomeBanner(state: PetState): String = when (state.species.stage) {
-        LifeStage.EGG -> "【${state.eggPattern.displayName}】${state.eggPattern.flavor}"
-        else -> "【${state.species.displayName}】· ${state.species.trait} · 成长值 ${state.growthPoints}"
+        LifeStage.EGG -> "${state.eggPattern.displayName} - ${state.eggPattern.flavor}"
+        else -> "${state.species.displayName} [${state.species.trait}] EXP:${state.growthPoints}"
     }
 
     private fun persistSoon(state: PetState) {

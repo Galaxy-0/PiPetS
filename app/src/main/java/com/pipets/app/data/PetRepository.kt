@@ -51,7 +51,7 @@ class PetRepository(private val context: Context) {
             val randomEgg = EggPattern.entries.random()
             return PetState(
                 eggPattern = randomEgg,
-                statusBanner = "获得一颗【${randomEgg.displayName}】！按 B 键摸一摸加速破壳",
+                statusBanner = "FOUND ${randomEgg.displayName}! PRESS B TO WARM.",
                 lastSavedEpochMillis = nowEpochMillis,
             )
         }
@@ -85,9 +85,9 @@ class PetRepository(private val context: Context) {
             shellTheme = ShellTheme.fromId(prefs[Keys.SHELL_THEME] ?: ShellTheme.CREAM_CLASSIC.id),
             soundEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
             statusBanner = if (species == PetSpecies.MYSTERY_EGG) {
-                "【${eggPattern.displayName}】还在孵化中，按 B 键加热破壳！"
+                "${eggPattern.displayName} WARMING... PRESS B TO HATCH!"
             } else {
-                "欢迎回来！【${species.displayName}】正在屏幕里晃悠"
+                "WELCOME BACK! ${species.displayName} IS CHILLING."
             },
             lastSavedEpochMillis = nowEpochMillis,
         )

@@ -359,17 +359,17 @@ fun HandheldDevice(
             Text(
                 text = when (state.screenMode) {
                     ScreenMode.HOME -> "PIXEL PET SIMULATOR · ${state.species.stage.label}"
-                    ScreenMode.FEED_MENU -> "A 切换食物 · B 确认喂食 · C 返回"
-                    ScreenMode.MINI_GAME -> "A 猜左边 · B 猜右边 · C 退出游戏"
-                    ScreenMode.STATS -> "A / B 翻页查看 · C 返回主页"
-                    ScreenMode.DEX -> "A 上一只 · B 下一只 · C 返回主页"
-                    ScreenMode.CARE_MENU -> "A 切换选项 · B 确认执行 · C 返回"
+                    ScreenMode.FEED_MENU -> "A:SWITCH · B:FEED · C:BACK"
+                    ScreenMode.MINI_GAME -> "A:LEFT · B:RIGHT · C:EXIT"
+                    ScreenMode.STATS -> "A/B:PAGE · C:BACK"
+                    ScreenMode.DEX -> "A:PREV · B:NEXT · C:BACK"
+                    ScreenMode.CARE_MENU -> "A:NEXT · B:SELECT · C:BACK"
                 },
-                fontSize = 10.sp,
+                fontSize = 9.5.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace,
-                letterSpacing = 0.6.sp,
-                color = engraveColor.copy(alpha = 0.68f),
+                letterSpacing = 0.9.sp,
+                color = engraveColor.copy(alpha = 0.65f),
             )
 
             // 4. Classic Curved 3-Button Physical Controls (A / B / C)
@@ -383,9 +383,9 @@ fun HandheldDevice(
                 SculptedRubberButton(
                     keyLabel = "A",
                     caption = when (state.screenMode) {
-                        ScreenMode.MINI_GAME -> "猜左"
-                        ScreenMode.DEX -> "上一只"
-                        else -> "选择"
+                        ScreenMode.MINI_GAME -> "LEFT"
+                        ScreenMode.DEX -> "PREV"
+                        else -> "SELECT"
                     },
                     buttonColor = buttonColor,
                     textColor = buttonTextColor,
@@ -396,9 +396,9 @@ fun HandheldDevice(
                 SculptedRubberButton(
                     keyLabel = "B",
                     caption = when (state.screenMode) {
-                        ScreenMode.MINI_GAME -> "猜右"
-                        ScreenMode.DEX -> "下一只"
-                        else -> "确认"
+                        ScreenMode.MINI_GAME -> "RIGHT"
+                        ScreenMode.DEX -> "NEXT"
+                        else -> "CONFIRM"
                     },
                     buttonColor = buttonColor,
                     textColor = buttonTextColor,
@@ -409,7 +409,7 @@ fun HandheldDevice(
 
                 SculptedRubberButton(
                     keyLabel = "C",
-                    caption = if (state.screenMode == ScreenMode.HOME) "摸摸" else "返回",
+                    caption = if (state.screenMode == ScreenMode.HOME) "PET" else "BACK",
                     buttonColor = buttonColor,
                     textColor = buttonTextColor,
                     engraveColor = engraveColor,

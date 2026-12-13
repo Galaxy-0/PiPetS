@@ -257,9 +257,10 @@ fun LcdScreen(
                 ) {
                     Text(
                         text = "G${state.generation} ${state.species.displayName}",
-                        fontSize = 10.5.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Black,
                         fontFamily = FontFamily.Monospace,
+                        letterSpacing = 0.4.sp,
                         color = inkColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -270,19 +271,19 @@ fun LcdScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         LcdMicroMeter(
-                            label = "饱",
+                            label = "H",
                             percent = state.hunger,
                             inkColor = inkColor,
                             offColor = offPixelColor,
                         )
                         LcdMicroMeter(
-                            label = "乐",
+                            label = "M",
                             percent = state.happiness,
                             inkColor = inkColor,
                             offColor = offPixelColor,
                         )
                         LcdMicroMeter(
-                            label = "精",
+                            label = "E",
                             percent = state.energy,
                             inkColor = inkColor,
                             offColor = offPixelColor,
@@ -291,11 +292,12 @@ fun LcdScreen(
                 }
 
                 Text(
-                    text = state.statusBanner,
-                    fontSize = 10.5.sp,
-                    lineHeight = 13.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = state.statusBanner.uppercase(),
+                    fontSize = 9.5.sp,
+                    lineHeight = 12.5.sp,
+                    fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
+                    letterSpacing = 0.4.sp,
                     color = inkColor.copy(alpha = 0.88f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

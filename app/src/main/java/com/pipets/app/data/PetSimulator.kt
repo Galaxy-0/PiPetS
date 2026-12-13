@@ -109,7 +109,7 @@ object PetSimulator {
                         isLightsOff = false,
                         isSleeping = false,
                         discoveredIds = state.discoveredIds + baby.id,
-                        statusBanner = "咔嚓！孵化出了奇奇怪怪的【${baby.displayName}】！",
+                        statusBanner = "CRACK! HATCHED INTO ${baby.displayName}!",
                     ),
                     hatched = true,
                 )
@@ -180,7 +180,7 @@ object PetSimulator {
                 species = child,
                 discoveredIds = nextState.discoveredIds + child.id,
                 happiness = (nextState.happiness + 15).coerceAtMost(100),
-                statusBanner = "耀眼像素光！进化成了【${child.displayName}】！",
+                statusBanner = "PIXEL FLASH! EVOLVED INTO ${child.displayName}!",
             )
             return SimulationStepResult(newState = nextState, evolved = true)
         }
@@ -191,7 +191,7 @@ object PetSimulator {
                 species = adult,
                 discoveredIds = nextState.discoveredIds + adult.id,
                 happiness = (nextState.happiness + 20).coerceAtMost(100),
-                statusBanner = "不可思议的蜕变！完全体【${adult.displayName}】降临！",
+                statusBanner = "FINAL FORM! ${adult.displayName} HAS ARRIVED!",
             )
             return SimulationStepResult(newState = nextState, evolved = true)
         }
@@ -225,7 +225,7 @@ object PetSimulator {
         val newPoop = (state.poopCount + extraPoop).coerceAtMost(4)
         val newHappiness = (state.happiness - decaySteps - extraPoop * 4).coerceAtLeast(20)
         val banner = if (minutesAway >= 5) {
-            "离开的 ${minutesAway} 分钟里，【${state.species.displayName}】一直在屏幕里等你！"
+            "AWAY ${minutesAway}M. ${state.species.displayName} MISSED YOU!"
         } else {
             state.statusBanner
         }
@@ -268,7 +268,7 @@ object PetSimulator {
             neglectPoopTicks = 0,
             nightOwlTicks = 0,
             generation = current.generation + 1,
-            statusBanner = "第 ${current.generation + 1} 代【${nextPattern.displayName}】诞生！按 B 键摸一摸加速孵化",
+            statusBanner = "GEN ${current.generation + 1} ${nextPattern.displayName}! PRESS B TO HATCH.",
         )
     }
 
